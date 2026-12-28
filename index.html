@@ -1,313 +1,248 @@
+cd ~/shawarma-menu && cat << 'EOF' > admin.html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shawarma Station - Menu</title>
+  <title>تعديل المنيو — Shawarma Station</title>
   <style>
-    :root {
-      --navy: #0f2342;
-      --blue: #0b57d0;
-      --blue-bright: #2575fc;
-      --ink: #0f172a;
-      --muted: #526071;
-      --paper: #ffffff;
-      --line: #cbd5e1;
-      --soft: #eff6ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background-color: #f4f8fd;
-      background-image:
-        radial-gradient(circle at 92% 6%, rgba(11, 87, 208, 0.24), transparent 36%),
-        radial-gradient(circle at 8% 18%, rgba(37, 117, 252, 0.14), transparent 32%),
-        linear-gradient(155deg, #ffffff 0%, #eef5ff 55%, #e2eeff 100%);
-      min-height: 100vh;
-      padding-bottom: 56px;
-    }
-    header {
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff;
-      padding: 24px 16px 20px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(15, 35, 66, 0.18);
-    }
-    .logo-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      border: 0;
-      color: #fff;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .logo-badge {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #ffffff, #dbeafe);
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.35rem;
-      border: 3px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
-    header h1 { margin: 0; font-size: 1.65rem; }
-    header p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; }
-
-    .wrap { max-width: 820px; margin: 0 auto; padding: 18px 14px; }
-    .cat-title {
-      margin: 24px 0 10px;
-      padding: 10px 14px;
-      background: var(--soft);
-      border-right: 5px solid var(--blue-bright);
-      border-radius: 10px;
-      color: var(--navy);
-      font-size: 1.12rem;
-      font-weight: 800;
-    }
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(15, 35, 66, 0.05);
-    }
-    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .name-ar { font-weight: 800; font-size: 1.05rem; color: var(--navy); }
-    .name-en { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-    .price {
-      background: var(--soft);
-      color: var(--blue);
-      border: 1px solid rgba(11, 87, 208, 0.22);
-      padding: 6px 11px;
-      border-radius: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-      font-size: 0.95rem;
-    }
-    .desc { margin-top: 8px; color: #334155; font-size: 0.9rem; line-height: 1.5; }
-    .status {
-      text-align: center;
-      padding: 22px;
-      color: var(--muted);
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-
-    /* لوحة الإدارة المخفية (5 كبسات على اللوغو) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
-    }
-    .modal h3 { margin: 0 0 10px; color: var(--navy); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.92rem;
-    }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-soft { background: var(--soft); color: var(--navy); border: 1px solid var(--line); }
-    .btn-close { background: #e2e8f0; color: #0f172a; margin-right: auto; }
-    .qr-box {
-      margin-top: 14px;
-      text-align: center;
-      padding: 12px;
-      border: 1px dashed var(--line);
-      border-radius: 12px;
-      background: #f8fafc;
-    }
-    .qr-box img { width: 200px; height: 200px; display: block; margin: 0 auto 8px; }
-    .link-copy { font-size: 0.82rem; color: var(--muted); word-break: break-all; }
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      opacity: 0;
-      transition: opacity 0.2s;
-      pointer-events: none;
-      z-index: 1000;
-    }
-    .toast.show { opacity: 1; }
+    :root { --navy:#0f2342; --blue:#0b57d0; --green:#15803d; --ink:#0f172a; --muted:#526071; --line:#cbd5e1; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef2f6; color:var(--ink); font-family:system-ui,-apple-system,sans-serif; padding:12px; }
+    .sheet { max-width:780px; margin:auto; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+    .top { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .top h1 { margin:0; font-size:18px; }
+    .btn { border:1px solid var(--line); background:#fff; color:var(--navy); padding:8px 12px; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+    .btn.pri { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .btn.save { background:var(--green); color:#fff; border-color:var(--green); }
+    .btn.off { background:#fee2e2; color:#991b1b; border-color:#fecaca; }
+    .add-box { padding:14px 16px; background:var(--soft); border-bottom:1px solid var(--line); display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+    .qr-bar { padding:12px 16px; background:#f8fafc; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    .qr-preview { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .qr-preview img { width:112px; height:112px; border-radius:10px; border:1px solid var(--line); background:#fff; }
+    input, select { padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:#fff; font-size:14px; color:var(--ink); }
+    .sec { padding:14px 16px; border-bottom:1px dashed var(--line); }
+    .sec-title { margin:0 0 10px; padding:7px 12px; border-radius:10px; background:var(--navy); color:#fff; font-size:16px; }
+    .row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 4px; border-bottom:1px solid #e8eef6; flex-wrap:wrap; }
+    .row.hidden-item { opacity:.5; background:#f8fafc; }
+    .name { font-weight:700; font-size:14.5px; color:var(--navy); }
+    .desc { font-size:12.5px; color:var(--muted); margin-top:2px; }
+    .edit-controls { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .price-in { width:105px; padding:6px 8px; font-size:13px; }
+    .toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:99; }
+    .toast.show { opacity:1; }
   </style>
 </head>
 <body>
-  <header>
-    <button class="logo-btn" id="logoBtn" type="button" aria-label="Shawarma Station Logo">
-      <div class="logo-badge">SS</div>
-      <h1>Shawarma Station</h1>
-    </button>
-    <p>بوقعاتا - الشوف | 79 418 148</p>
-  </header>
-
-  <main class="wrap" id="menu">
-    <div class="status">جاري تحميل المنيو...</div>
-  </main>
-
-  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <h3>إعدادات المنيو والـ QR</h3>
-      <p style="margin:0;color:var(--muted);font-size:0.9rem;line-height:1.5">
-        تعديل الأسعار بيضل حصراً بملف <strong>menu.json</strong> على GitHub، والـ QR بيولّد رابط الصفحة الثابت.
-      </p>
-
-      <div class="actions">
-        <button class="btn btn-primary" id="genQrBtn" type="button">توليد QR للمنيو</button>
-        <button class="btn btn-soft" id="copyLinkBtn" type="button">نسخ الرابط</button>
-        <a class="btn btn-soft" href="./admin.html">فتح admin.html</a>
-        <button class="btn btn-close" id="closeModalBtn" type="button">إغلاق</button>
-      </div>
-
-      <div class="qr-box" id="qrBox" style="display:none">
-        <img id="qrImg" alt="QR Code" />
-        <div class="link-copy" id="qrLinkText"></div>
+  <div class="sheet">
+    <div class="top">
+      <h1>وضع الإدارة — Shawarma Station</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn save" id="saveAllBtn" type="button">حفظ الأسعار</button>
+        <button class="btn" id="dlBtn" type="button">تنزيل menu.json</button>
+        <a class="btn" href="index.html">رجوع للمنيو</a>
       </div>
     </div>
+
+    <div class="qr-bar">
+      <div class="qr-preview">
+        <img id="qrImg" alt="QR Code" style="display:none" />
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:14px">QR المنيو الثابت</div>
+          <div id="qrUrlText" style="font-size:12px;color:var(--muted);word-break:break-all">https://bliesknsadek-lgtm.github.io/shawarma-station-menu/</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn pri" id="genQrBtn" type="button">توليد QR</button>
+        <button class="btn" id="copyUrlBtn" type="button">نسخ الرابط</button>
+        <a class="btn" id="dlQrBtn" download="shawarma-station-qr.png" style="display:none">تنزيل QR</a>
+      </div>
+    </div>
+
+    <div class="add-box">
+      <select id="cat">
+        <option>الشاورما</option>
+        <option>الوجبات والكيلو</option>
+        <option>البرغر والسناك</option>
+        <option>سندويشات</option>
+        <option>الفروج والمشروبات</option>
+      </select>
+      <input id="ar" placeholder="اسم الصنف (عربي)*" />
+      <input id="en" placeholder="الاسم (إنجليزي)" />
+      <input id="lbp" type="number" placeholder="سعر LBP" />
+      <input id="usd" type="number" step="0.5" placeholder="سعر USD" />
+      <input id="desc" placeholder="المكونات" />
+      <button class="btn pri" id="addBtn" type="button">إضافة صنف</button>
+    </div>
+
+    <div id="list"></div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
+    const KEY = "shawarma_station_menu_v1";
     const MENU_URL = "https://bliesknsadek-lgtm.github.io/shawarma-station-menu/";
-    const logoBtn = document.getElementById("logoBtn");
-    const adminModal = document.getElementById("adminModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const genQrBtn = document.getElementById("genQrBtn");
-    const copyLinkBtn = document.getElementById("copyLinkBtn");
-    const qrBox = document.getElementById("qrBox");
-    const qrImg = document.getElementById("qrImg");
-    const qrLinkText = document.getElementById("qrLinkText");
-    const toast = document.getElementById("toast");
-
-    let taps = 0;
-    let tapTimer = null;
+    const DEFAULT_ITEMS = [
+      { category:"الشاورما", name_ar:"شاورما دجاج - صغير", name_en:"Small Sandwich", desc:"خبز صاج، خبز عادي، كبيس، ثوم، شرحات دجاج، بطاطا", price_lbp:270000, price_usd:null, active:true },
+      { category:"الشاورما", name_ar:"شاورما دجاج - كبير", name_en:"Large Sandwich", desc:"خبز صاج، خبز عادي، كبيس، ثوم، شرحات دجاج، بطاطا", price_lbp:400000, price_usd:null, active:true },
+      { category:"الشاورما", name_ar:"شاورما لحمة - صغير", name_en:"Small Sandwich", desc:"خبز صاج، خبز عادي، كبيس، طرطور، بواز، شرحات لحم", price_lbp:400000, price_usd:null, active:true },
+      { category:"الشاورما", name_ar:"شاورما لحمة - كبير", name_en:"Large Sandwich", desc:"خبز صاج، خبز عادي، كبيس، طرطور، بواز، شرحات لحم", price_lbp:500000, price_usd:null, active:true },
+      { category:"الوجبات والكيلو", name_ar:"وجبة شاورما دجاج", name_en:"Chicken Shawarma Meal", desc:"", price_lbp:600000, price_usd:null, active:true },
+      { category:"الوجبات والكيلو", name_ar:"وجبة شاورما لحم", name_en:"Beef Shawarma Meal", desc:"", price_lbp:700000, price_usd:null, active:true },
+      { category:"الوجبات والكيلو", name_ar:"نص كيلو شاورما دجاج", name_en:"Half Kilo Chicken", desc:"", price_lbp:null, price_usd:17, active:true },
+      { category:"الوجبات والكيلو", name_ar:"نص كيلو شاورما لحم", name_en:"Half Kilo Beef", desc:"", price_lbp:null, price_usd:21, active:true },
+      { category:"الوجبات والكيلو", name_ar:"كيلو شاورما دجاج", name_en:"1 Kilo Chicken", desc:"", price_lbp:null, price_usd:32, active:true },
+      { category:"الوجبات والكيلو", name_ar:"كيلو شاورما لحم", name_en:"1 Kilo Beef", desc:"", price_lbp:null, price_usd:40, active:true },
+      { category:"البرغر والسناك", name_ar:"برغر كلاسيك", name_en:"Classic Burger", desc:"بصل، بندورة، لحمة، خس، كبيس، شيدر", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"برغر تشكن", name_en:"Chicken Burger", desc:"خس، مايونيز، صوص خاص، صدر دجاج، بندورة", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"برغر استيشن", name_en:"Station Burger", desc:"صوص خاص، كبيس، لحم، موزاريلا باتي، بصل مكرمل", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"سودة", name_en:"Liver Sandwich", desc:"", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"بطاطا", name_en:"French Fries", desc:"", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"سوبريم", name_en:"Supreme", desc:"", price_lbp:null, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"فاهيتا", name_en:"Fajita", desc:"صوص أفوكادو، دجاج، فطر، فليفلة، ذرة، جبنة موزاريلا", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"فيلادلفيا", name_en:"Philadelphia", desc:"صوص أفوكادو، لحم، فطر، فليفلة، ذرة، موزاريلا، صويا صوص", price_lbp:550000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"كرسبي", name_en:"Crispy", desc:"صدر دجاج، مايونيز، صوص خاص، خس، ذرة، شيدر", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"زنجر", name_en:"Zinger", desc:"", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"تشكن ساب", name_en:"Chicken Sub", desc:"مايونيز، ذرة، خس، دجاج، صويا صوص", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"طاووق", name_en:"Taouk", desc:"خبز عربي، ثوم، سلطة ملفوف، دجاج، كبيس", price_lbp:500000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"فروج غاز (كامل)", name_en:"Gas Chicken (Whole)", desc:"بطاطا، ثوم حار، ثوم عادي، كبيس", price_lbp:900000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"مشروبات غازية (330 مل)", name_en:"Soft Drinks", desc:"", price_lbp:100000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"ماء", name_en:"Water", desc:"", price_lbp:50000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"بيبسي (1.25 لتر)", name_en:"Pepsi 1.25L", desc:"", price_lbp:150000, price_usd:null, active:true }
+    ];
 
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    logoBtn.addEventListener("click", () => {
-      taps++;
-      clearTimeout(tapTimer);
-      if (taps >= 5) {
-        taps = 0;
-        adminModal.classList.add("open");
-      } else {
-        tapTimer = setTimeout(() => { taps = 0; }, 1400);
-      }
-    });
+    function getItems() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (Array.isArray(raw) && raw.length) return raw;
+      } catch {}
+      localStorage.setItem(KEY, JSON.stringify(DEFAULT_ITEMS));
+      return [...DEFAULT_ITEMS];
+    }
 
-    closeModalBtn.addEventListener("click", () => adminModal.classList.remove("open"));
-    adminModal.addEventListener("click", (e) => {
-      if (e.target === adminModal) adminModal.classList.remove("open");
-    });
+    function setItems(arr, rerender = true) {
+      localStorage.setItem(KEY, JSON.stringify(arr));
+      if (rerender) render();
+    }
 
-    genQrBtn.addEventListener("click", () => {
-      const targetUrl = MENU_URL;
-      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(targetUrl);
-      qrLinkText.textContent = targetUrl;
-      qrBox.style.display = "block";
-      showToast("تم توليد الـ QR");
-    });
+    function saveAllPrices(showMsg = true) {
+      const d = getItems();
+      document.querySelectorAll(".row[data-idx]").forEach(row => {
+        const idx = Number(row.dataset.idx);
+        const lbpVal = row.querySelector(".lbp-in").value;
+        const usdVal = row.querySelector(".usd-in").value;
+        d[idx].price_lbp = lbpVal === "" ? null : Number(lbpVal);
+        d[idx].price_usd = usdVal === "" ? null : Number(usdVal);
+      });
+      setItems(d, false);
+      if (showMsg) showToast("تم حفظ الأسعار");
+    }
 
-    copyLinkBtn.addEventListener("click", async () => {
+    function render() {
+      const items = getItems();
+      const groups = {};
+      items.forEach((it, idx) => (groups[it.category] ||= []).push({ ...it, idx }));
+      document.getElementById("list").innerHTML = Object.entries(groups).map(([cat, arr]) => `
+        <section class="sec">
+          <h2 class="sec-title">${cat}</h2>
+          ${arr.map(it => `
+            <div class="row ${it.active === false ? "hidden-item" : ""}" data-idx="${it.idx}">
+              <div style="flex:1;min-width:200px">
+                <div class="name">${it.name_ar} <small style="color:#0b57d0">${it.name_en || ""}</small></div>
+                ${it.desc ? `<div class="desc">${it.desc}</div>` : ""}
+              </div>
+              <div class="edit-controls">
+                <input class="price-in lbp-in" type="number" placeholder="LBP" value="${it.price_lbp ?? ""}" onchange="upd(${it.idx},'price_lbp',this.value)" />
+                <input class="price-in usd-in" type="number" step="0.5" placeholder="USD" value="${it.price_usd ?? ""}" onchange="upd(${it.idx},'price_usd',this.value)" />
+                <button class="btn save" type="button" onclick="saveRow(${it.idx})">حفظ</button>
+                <button class="btn ${it.active === false ? "off" : ""}" type="button" onclick="tog(${it.idx})">${it.active === false ? "مخفي" : "إخفاء"}</button>
+                <button class="btn off" type="button" onclick="delItem(${it.idx})">حذف</button>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+      `).join("");
+    }
+
+    window.upd = (i, k, v) => { const d = getItems(); d[i][k] = v === "" ? null : Number(v); setItems(d, false); };
+    window.saveRow = (i) => {
+      const row = document.querySelector(`.row[data-idx="${i}"]`);
+      if (!row) return;
+      const d = getItems();
+      const lbpVal = row.querySelector(".lbp-in").value;
+      const usdVal = row.querySelector(".usd-in").value;
+      d[i].price_lbp = lbpVal === "" ? null : Number(lbpVal);
+      d[i].price_usd = usdVal === "" ? null : Number(usdVal);
+      setItems(d, false);
+      showToast("تم حفظ سعر " + d[i].name_ar);
+    };
+    window.tog = (i) => { saveAllPrices(false); const d = getItems(); d[i].active = d[i].active === false ? true : false; setItems(d); };
+    window.delItem = (i) => { if (!confirm("حذف الصنف؟")) return; saveAllPrices(false); const d = getItems(); d.splice(i,1); setItems(d); };
+
+    document.getElementById("saveAllBtn").onclick = () => saveAllPrices(true);
+
+    document.getElementById("addBtn").onclick = () => {
+      saveAllPrices(false);
+      const arEl = document.getElementById("ar");
+      const name_ar = arEl.value.trim();
+      if (!name_ar) return alert("اكتب اسم الصنف بالعربي أولاً");
+      const d = getItems();
+      d.push({
+        category: document.getElementById("cat").value,
+        name_ar,
+        name_en: document.getElementById("en").value.trim(),
+        desc: document.getElementById("desc").value.trim(),
+        price_lbp: document.getElementById("lbp").value ? Number(document.getElementById("lbp").value) : null,
+        price_usd: document.getElementById("usd").value ? Number(document.getElementById("usd").value) : null,
+        active: true
+      });
+      arEl.value = ""; document.getElementById("en").value = ""; document.getElementById("lbp").value = "";
+      document.getElementById("usd").value = ""; document.getElementById("desc").value = "";
+      setItems(d);
+      showToast("تمت إضافة الصنف");
+    };
+
+    document.getElementById("dlBtn").onclick = () => {
+      saveAllPrices(false);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(getItems(), null, 2)], { type:"application/json" }));
+      a.download = "menu.json";
+      a.click();
+      showToast("تم تنزيل menu.json");
+    };
+
+    document.getElementById("genQrBtn").onclick = () => {
+      const qrSrc = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(MENU_URL);
+      const img = document.getElementById("qrImg");
+      const dl = document.getElementById("dlQrBtn");
+      img.src = qrSrc;
+      img.style.display = "block";
+      dl.href = qrSrc;
+      dl.style.display = "inline-flex";
+      document.getElementById("qrUrlText").textContent = MENU_URL;
+      showToast("تم توليد QR");
+    };
+
+    document.getElementById("copyUrlBtn").onclick = async () => {
       try {
         await navigator.clipboard.writeText(MENU_URL);
         showToast("تم نسخ الرابط");
       } catch {
         showToast(MENU_URL);
       }
-    });
+    };
 
-    fetch("./menu.json?v=" + Date.now())
-      .then(r => {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(items => {
-        const root = document.getElementById("menu");
-        root.innerHTML = "";
-        const active = (Array.isArray(items) ? items : []).filter(i => i.active !== false);
-        if (!active.length) {
-          root.innerHTML = '<div class="status">لا توجد أصناف مفعّلة في menu.json</div>';
-          return;
-        }
-        const categories = [...new Set(active.map(i => i.category))];
-        categories.forEach(cat => {
-          const h2 = document.createElement("h2");
-          h2.className = "cat-title";
-          h2.textContent = cat;
-          root.appendChild(h2);
-
-          active.filter(i => i.category === cat).forEach(item => {
-            const price = item.price_usd != null && item.price_usd !== ""
-              ? "$" + Number(item.price_usd)
-              : item.price_lbp != null && item.price_lbp !== ""
-                ? Number(item.price_lbp).toLocaleString("en-US") + " LBP"
-                : "—";
-
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `
-              <div class="row">
-                <div>
-                  <div class="name-ar">${item.name_ar || ""}</div>
-                  ${item.name_en ? `<div class="name-en">${item.name_en}</div>` : ""}
-                </div>
-                <div class="price">${price}</div>
-              </div>
-              ${item.desc ? `<div class="desc">${item.desc}</div>` : ""}
-            `;
-            root.appendChild(card);
-          });
-        });
-      })
-      .catch(() => {
-        document.getElementById("menu").innerHTML =
-          '<div class="status">تعذر تحميل menu.json — تأكد من وجوده بنفس المجلد وصحة تنسيقه.</div>';
-      });
+    render();
   </script>
 </body>
 </html>
+EOF

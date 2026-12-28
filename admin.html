@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعديل المنيو — Shawarma Station</title>
+  <style>
+    :root { --navy:#0f2342; --blue:#0b57d0; --ink:#0f172a; --muted:#526071; --line:#cbd5e1; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef2f6; color:var(--ink); font-family:system-ui,-apple-system,sans-serif; padding:12px; }
+    .sheet { max-width:780px; margin:auto; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+    .top { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .top h1 { margin:0; font-size:18px; }
+    .btn { border:1px solid var(--line); background:#fff; color:var(--navy); padding:8px 12px; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn.pri { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .btn.off { background:#fee2e2; color:#991b1b; border-color:#fecaca; }
+    .add-box { padding:14px 16px; background:var(--soft); border-bottom:1px solid var(--line); display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+    input, select { padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:#fff; font-size:14px; color:var(--ink); }
+    .sec { padding:14px 16px; border-bottom:1px dashed var(--line); }
+    .sec-title { margin:0 0 10px; padding:7px 12px; border-radius:10px; background:var(--navy); color:#fff; font-size:16px; }
+    .row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 4px; border-bottom:1px solid #e8eef6; flex-wrap:wrap; }
+    .row.hidden-item { opacity:.5; background:#f8fafc; }
+    .name { font-weight:700; font-size:14.5px; color:var(--navy); }
+    .desc { font-size:12.5px; color:var(--muted); margin-top:2px; }
+    .edit-controls { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .price-in { width:105px; padding:6px 8px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top">
+      <h1>وضع الإدارة — Shawarma Station</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="dlBtn" type="button">تنزيل menu.json</button>
+        <a class="btn" href="index.html">رجوع للمنيو</a>
+      </div>
+    </div>
+
+    <div class="add-box">
+      <select id="cat">
+        <option>الشاورما</option>
+        <option>الوجبات والكيلو</option>
+        <option>البرغر والسناك</option>
+        <option>سندويشات</option>
+        <option>الفروج والمشروبات</option>
+      </select>
+      <input id="ar" placeholder="اسم الصنف (عربي)*" />
+      <input id="en" placeholder="الاسم (إنجليزي)" />
+      <input id="lbp" type="number" placeholder="سعر LBP" />
+      <input id="usd" type="number" step="0.5" placeholder="سعر USD" />
+      <input id="desc" placeholder="المكونات" />
+      <button class="btn pri" id="addBtn" type="button">إضافة صنف</button>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    const KEY = "shawarma_station_menu_v1";
+    const DEFAULT_ITEMS = [
+      { category:"الشاورما", name_ar:"شاورما دجاج - صغير", name_en:"Small Sandwich", desc:"خبز صاج، خبز عادي، كبيس، ثوم، شرحات دجاج، بطاطا", price_lbp:270000, price_usd:null, active:true },
+      { category:"الشاورما", name_ar:"شاورما دجاج - كبير", name_en:"Large Sandwich", desc:"خبز صاج، خبز عادي، كبيس، ثوم، شرحات دجاج، بطاطا", price_lbp:400000, price_usd:null, active:true },
+      { category:"الشاورما", name_ar:"شاورما لحمة - صغير", name_en:"Small Sandwich", desc:"خبز صاج، خبز عادي، كبيس، طرطور، بواز، شرحات لحم", price_lbp:400000, price_usd:null, active:true },
+      { category:"الشاورما", name_ar:"شاورما لحمة - كبير", name_en:"Large Sandwich", desc:"خبز صاج، خبز عادي، كبيس، طرطور، بواز، شرحات لحم", price_lbp:500000, price_usd:null, active:true },
+      { category:"الوجبات والكيلو", name_ar:"وجبة شاورما دجاج", name_en:"Chicken Shawarma Meal", desc:"", price_lbp:600000, price_usd:null, active:true },
+      { category:"الوجبات والكيلو", name_ar:"وجبة شاورما لحم", name_en:"Beef Shawarma Meal", desc:"", price_lbp:700000, price_usd:null, active:true },
+      { category:"الوجبات والكيلو", name_ar:"نص كيلو شاورما دجاج", name_en:"Half Kilo Chicken", desc:"", price_lbp:null, price_usd:17, active:true },
+      { category:"الوجبات والكيلو", name_ar:"نص كيلو شاورما لحم", name_en:"Half Kilo Beef", desc:"", price_lbp:null, price_usd:21, active:true },
+      { category:"الوجبات والكيلو", name_ar:"كيلو شاورما دجاج", name_en:"1 Kilo Chicken", desc:"", price_lbp:null, price_usd:32, active:true },
+      { category:"الوجبات والكيلو", name_ar:"كيلو شاورما لحم", name_en:"1 Kilo Beef", desc:"", price_lbp:null, price_usd:40, active:true },
+      { category:"البرغر والسناك", name_ar:"برغر كلاسيك", name_en:"Classic Burger", desc:"بصل، بندورة، لحمة، خس، كبيس، شيدر", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"برغر تشكن", name_en:"Chicken Burger", desc:"خس، مايونيز، صوص خاص، صدر دجاج، بندورة", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"برغر استيشن", name_en:"Station Burger", desc:"صوص خاص، كبيس، لحم، موزاريلا باتي، بصل مكرمل", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"سودة", name_en:"Liver Sandwich", desc:"", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"بطاطا", name_en:"French Fries", desc:"", price_lbp:null, price_usd:null, active:true },
+      { category:"البرغر والسناك", name_ar:"سوبريم", name_en:"Supreme", desc:"", price_lbp:null, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"فاهيتا", name_en:"Fajita", desc:"صوص أفوكادو، دجاج، فطر، فليفلة، ذرة، جبنة موزاريلا", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"فيلادلفيا", name_en:"Philadelphia", desc:"صوص أفوكادو، لحم، فطر، فليفلة، ذرة، موزاريلا، صويا صوص", price_lbp:550000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"كرسبي", name_en:"Crispy", desc:"صدر دجاج، مايونيز، صوص خاص، خس، ذرة، شيدر", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"زنجر", name_en:"Zinger", desc:"", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"تشكن ساب", name_en:"Chicken Sub", desc:"مايونيز، ذرة، خس، دجاج، صويا صوص", price_lbp:500000, price_usd:null, active:true },
+      { category:"سندويشات", name_ar:"طاووق", name_en:"Taouk", desc:"خبز عربي، ثوم، سلطة ملفوف، دجاج، كبيس", price_lbp:500000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"فروج غاز (كامل)", name_en:"Gas Chicken (Whole)", desc:"بطاطا، ثوم حار، ثوم عادي، كبيس", price_lbp:900000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"مشروبات غازية (330 مل)", name_en:"Soft Drinks", desc:"", price_lbp:100000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"ماء", name_en:"Water", desc:"", price_lbp:50000, price_usd:null, active:true },
+      { category:"الفروج والمشروبات", name_ar:"بيبسي (1.25 لتر)", name_en:"Pepsi 1.25L", desc:"", price_lbp:150000, price_usd:null, active:true }
+    ];
+
+    function getItems() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (Array.isArray(raw) && raw.length) return raw;
+      } catch {}
+      localStorage.setItem(KEY, JSON.stringify(DEFAULT_ITEMS));
+      return [...DEFAULT_ITEMS];
+    }
+    function setItems(arr) { localStorage.setItem(KEY, JSON.stringify(arr)); render(); }
+
+    function render() {
+      const items = getItems();
+      const groups = {};
+      items.forEach((it, idx) => (groups[it.category] ||= []).push({ ...it, idx }));
+      document.getElementById("list").innerHTML = Object.entries(groups).map(([cat, arr]) => `
+        <section class="sec">
+          <h2 class="sec-title">${cat}</h2>
+          ${arr.map(it => `
+            <div class="row ${it.active === false ? "hidden-item" : ""}">
+              <div style="flex:1;min-width:200px">
+                <div class="name">${it.name_ar} <small style="color:#0b57d0">${it.name_en || ""}</small></div>
+                ${it.desc ? `<div class="desc">${it.desc}</div>` : ""}
+              </div>
+              <div class="edit-controls">
+                <input class="price-in" type="number" placeholder="LBP" value="${it.price_lbp ?? ""}" onchange="upd(${it.idx},'price_lbp',this.value)" />
+                <input class="price-in" type="number" step="0.5" placeholder="USD" value="${it.price_usd ?? ""}" onchange="upd(${it.idx},'price_usd',this.value)" />
+                <button class="btn ${it.active === false ? "off" : ""}" onclick="tog(${it.idx})">${it.active === false ? "مخفي" : "إخفاء"}</button>
+                <button class="btn off" onclick="delItem(${it.idx})">حذف</button>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+      `).join("");
+    }
+
+    window.upd = (i, k, v) => { const d = getItems(); d[i][k] = v === "" ? null : Number(v); setItems(d); };
+    window.tog = (i) => { const d = getItems(); d[i].active = d[i].active === false ? true : false; setItems(d); };
+    window.delItem = (i) => { if (!confirm("حذف الصنف؟")) return; const d = getItems(); d.splice(i,1); setItems(d); };
+
+    document.getElementById("addBtn").onclick = () => {
+      const arEl = document.getElementById("ar");
+      const name_ar = arEl.value.trim();
+      if (!name_ar) return alert("اكتب اسم الصنف بالعربي أولاً");
+      const d = getItems();
+      d.push({
+        category: document.getElementById("cat").value,
+        name_ar,
+        name_en: document.getElementById("en").value.trim(),
+        desc: document.getElementById("desc").value.trim(),
+        price_lbp: document.getElementById("lbp").value ? Number(document.getElementById("lbp").value) : null,
+        price_usd: document.getElementById("usd").value ? Number(document.getElementById("usd").value) : null,
+        active: true
+      });
+      arEl.value = ""; document.getElementById("en").value = ""; document.getElementById("lbp").value = "";
+      document.getElementById("usd").value = ""; document.getElementById("desc").value = "";
+      setItems(d);
+      alert("تمت إضافة الصنف");
+    };
+
+    document.getElementById("dlBtn").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(getItems(), null, 2)], { type:"application/json" }));
+      a.download = "menu.json";
+      a.click();
+    };
+
+    render();
+  </script>
+</body>
+</html>

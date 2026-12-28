@@ -3,315 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shawarma Station — Menu</title>
+  <title>Shawarma Station - Menu</title>
   <style>
-    :root {
-      --navy: #0f2342;
-      --blue: #0b57d0;
-      --blue-bright: #2575fc;
-      --ink: #0f172a;
-      --muted: #526071;
-      --paper: #ffffff;
-      --line: #cbd5e1;
-      --soft: #eff6ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f8fd;
-      background-image:
-        radial-gradient(circle at 92% 6%, rgba(11, 87, 208, 0.24), transparent 36%),
-        radial-gradient(circle at 8% 18%, rgba(37, 117, 252, 0.14), transparent 32%),
-        linear-gradient(155deg, #ffffff 0%, #f6f9fe 48%, #e6f0fc 100%);
-      background-attachment: fixed;
-      zoom: 0.92;
-    }
-    .sheet {
-      max-width: 780px;
-      margin: 12px auto 36px;
-      background: rgba(255, 255, 255, 0.97);
-      border: 1.5px solid rgba(15, 35, 66, 0.22);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 16px 40px rgba(15, 35, 66, 0.14);
-    }
-    .hero {
-      position: relative;
-      padding: 24px 16px 20px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 100% 0%, #0b57d0 0%, #0f2342 42%, transparent 43%),
-        linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
-      border-bottom: 2px solid rgba(11, 87, 208, 0.18);
-    }
-    .logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 90px;
-      height: 90px;
-      border-radius: 22px;
-      background: #ffffff;
-      border: 1.5px solid rgba(11, 87, 208, 0.22);
-      box-shadow: 0 8px 22px rgba(15, 35, 66, 0.12);
-      margin-bottom: 10px;
-      padding: 6px;
-    }
-    .logo-wrap img,
-    .logo-wrap svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(22px, 5.8vw, 31px);
-      color: var(--navy);
-      letter-spacing: .3px;
-      display: inline-block;
-      padding: 2px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 1px 0 #fff;
-    }
-    .menu-badge {
-      display: inline-block;
-      margin: 8px 0 6px;
-      padding: 4px 18px;
-      border-top: 2px solid var(--navy);
-      border-bottom: 2px solid var(--navy);
-      color: var(--blue);
-      font-weight: 800;
-      letter-spacing: 3px;
-      font-size: 13px;
-      background: rgba(255, 255, 255, 0.88);
-    }
-    .hero .tag { font-size: 12px; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
-    .hero .meta { margin: 12px 0 10px; font-size: 13px; color: var(--navy); line-height: 1.55; }
-    .phone-pill {
-      display: inline-block;
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      padding: 7px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 1px;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .toolbar-wrap {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .toolbar {
-      padding: 10px 14px;
-      display: flex; gap: 10px; overflow-x: auto; align-items: center;
-      scrollbar-width: thin;
-    }
-    .chip {
-      border: 1px solid rgba(11, 87, 208, 0.25);
-      background: #fff; color: var(--navy);
-      padding: 7px 14px; border-radius: 999px;
-      font-size: 12.5px; white-space: nowrap; cursor: pointer; font-weight: 600;
-      flex-shrink: 0;
-    }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .scroll-hint {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 12px 7px;
-    }
-    .search-wrap { padding: 12px 16px 6px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .search-wrap input {
-      flex: 1 1 200px; min-width: 0; padding: 10px 13px; border-radius: 12px;
-      border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13.5px;
-    }
-    .section { padding: 16px 16px; border-bottom: 1px dashed var(--line); }
-    .section:last-child { border-bottom: none; }
-    .sec-title {
-      margin: 0 0 12px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, var(--navy), var(--blue));
-      color: #fff;
-      font-size: clamp(15px, 4vw, 18px);
-      line-height: 1.35;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      word-break: break-word;
-    }
-    .row {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 14px; padding: 12px 4px; border-bottom: 1px solid #e8eef6;
-    }
-    .row > div:first-child { flex: 1 1 auto; min-width: 0; }
-    .row:last-child { border-bottom: none; }
-    .name { font-weight: 700; font-size: 14.5px; color: var(--navy); line-height: 1.4; word-break: break-word; }
-    .name small { font-weight: 600; color: var(--blue); margin-right: 6px; }
-    .desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.55; }
-    .price {
-      font-weight: 800; color: var(--blue); white-space: nowrap; font-size: 13px;
-      background: var(--soft); padding: 5px 10px; border-radius: 8px;
-      border: 1px solid rgba(11, 87, 208, 0.16); flex-shrink: 0;
-    }
-    .footer-actions {
-      display: flex; justify-content: center; gap: 10px; padding: 18px;
-      background: linear-gradient(180deg, #eff6ff 0%, #0f2342 100%);
-    }
-    .btn {
-      text-decoration: none; border: 1px solid rgba(11, 87, 208, 0.3);
-      background: #fff; color: var(--navy); font-weight: 700;
-      padding: 9px 16px; border-radius: 12px; font-size: 13px; cursor: pointer;
-      white-space: nowrap;
-    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #f5f5f5; }
+    header { padding: 18px; text-align: center; border-bottom: 2px solid #f59e0b; background: #181818; }
+    header h1 { margin: 0; color: #f59e0b; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+    h2 { color: #f59e0b; border-right: 4px solid #f59e0b; padding-right: 10px; margin-top: 24px; }
+    .card { background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; gap: 10px; }
+    .price { color: #f59e0b; font-weight: 700; white-space: nowrap; }
+    .desc { color: #cfcfcf; font-size: 0.9rem; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="sheet">
-    <div class="hero">
-      <div class="logo-wrap" id="secretLogo" title="Shawarma Station" aria-label="Shawarma Station Logo" style="cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;">
-        <img src="logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg style="display:none;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1d70e8"/>
-              <stop offset="100%" stop-color="#0f2342"/>
-            </linearGradient>
-          </defs>
-          <rect x="57" y="8" width="6" height="96" rx="3" fill="#0f2342"/>
-          <circle cx="60" cy="8" r="5" fill="#0b57d0"/>
-          <path d="M30 22 Q60 15 90 22 L86 33 Q60 27 34 33 Z" fill="url(#gBlue)"/>
-          <path d="M27 36 Q60 30 93 36 L89 48 Q60 42 31 48 Z" fill="#174ea6"/>
-          <path d="M32 51 Q60 45 88 51 L84 63 Q60 57 36 63 Z" fill="url(#gBlue)"/>
-          <path d="M37 66 Q60 61 83 66 L79 77 Q60 72 41 77 Z" fill="#174ea6"/>
-          <path d="M43 80 Q60 76 77 80 L72 90 Q60 86 48 90 Z" fill="#0f2342"/>
-          <rect x="36" y="102" width="48" height="8" rx="4" fill="#0f2342"/>
-          <rect x="46" y="96" width="28" height="6" rx="3" fill="#0b57d0"/>
-        </svg>
-      </div>
-      <h1>Shawarma Station</h1>
-      <div class="menu-badge">MENU</div>
-      <div class="tag">FRESH • FAST • UNFORGETTABLE</div>
-      <div class="meta"><strong>Bouqaata - Al Chouf</strong><br>Next to Nasrallah Station</div>
-      <a class="phone-pill" href="tel:79418148">79 418 148</a>
-    </div>
-    <div class="toolbar-wrap">
-      <div class="toolbar" id="chips"></div>
-      <div class="scroll-hint">اسحب لليمين أو اليسار لعرض باقي الأقسام</div>
-    </div>
-    <div class="search-wrap">
-      <input id="q" type="search" placeholder="ابحث عن صنف أو مكوّن..." />
-      <button class="btn" id="curBtn" type="button">LBP / USD</button>
-    </div>
-    <div id="sections"></div>
-    <div class="footer-actions"><a class="btn" href="menu.pdf" target="_blank">عرض ملف PDF الأصلي</a></div>
-  </div>
+  <header>
+    <h1>Shawarma Station</h1>
+    <div>بوقعاتا - الشوف | 79 418 148</div>
+  </header>
+  <main class="wrap" id="menu"></main>
   <script>
-    const SHEET_CSV_URL = "";
-    const USD_RATE = 89500;
-    let activeCat = "all", showUSD = false;
-    const ITEMS = [
-      { category:"الشاورما", name_ar:"شاورما دجاج - صغير", name_en:"Small Sandwich", desc:"خبز صاج، خبز عادي، كبيس، ثوم، شرحات دجاج، بطاطا", price_lbp:270000 },
-      { category:"الشاورما", name_ar:"شاورما دجاج - كبير", name_en:"Large Sandwich", desc:"خبز صاج، خبز عادي، كبيس، ثوم، شرحات دجاج، بطاطا", price_lbp:400000 },
-      { category:"الشاورما", name_ar:"شاورما لحمة - صغير", name_en:"Small Sandwich", desc:"خبز صاج، خبز عادي، كبيس، طرطور، بواز، شرحات لحم", price_lbp:400000 },
-      { category:"الشاورما", name_ar:"شاورما لحمة - كبير", name_en:"Large Sandwich", desc:"خبز صاج، خبز عادي، كبيس، طرطور، بواز، شرحات لحم", price_lbp:500000 },
-      { category:"الوجبات والكيلو", name_ar:"وجبة شاورما دجاج", name_en:"Chicken Shawarma Meal", desc:"", price_lbp:600000 },
-      { category:"الوجبات والكيلو", name_ar:"وجبة شاورما لحم", name_en:"Beef Shawarma Meal", desc:"", price_lbp:700000 },
-      { category:"الوجبات والكيلو", name_ar:"نص كيلو شاورما دجاج", name_en:"Half Kilo Chicken", desc:"", price_usd:17 },
-      { category:"الوجبات والكيلو", name_ar:"نص كيلو شاورما لحم", name_en:"Half Kilo Beef", desc:"", price_usd:21 },
-      { category:"الوجبات والكيلو", name_ar:"كيلو شاورما دجاج", name_en:"1 Kilo Chicken", desc:"", price_usd:32 },
-      { category:"الوجبات والكيلو", name_ar:"كيلو شاورما لحم", name_en:"1 Kilo Beef", desc:"", price_usd:40 },
-      { category:"البرغر والسناك", name_ar:"برغر كلاسيك", name_en:"Classic Burger", desc:"بصل، بندورة، لحمة، خس، كبيس، شيدر", price_lbp:null },
-      { category:"البرغر والسناك", name_ar:"برغر تشكن", name_en:"Chicken Burger", desc:"خس، مايونيز، صوص خاص، صدر دجاج، بندورة", price_lbp:null },
-      { category:"البرغر والسناك", name_ar:"برغر استيشن", name_en:"Station Burger", desc:"صوص خاص، كبيس، لحم، موزاريلا باتي، بصل مكرمل", price_lbp:null },
-      { category:"البرغر والسناك", name_ar:"سودة", name_en:"Liver Sandwich", desc:"", price_lbp:null },
-      { category:"البرغر والسناك", name_ar:"بطاطا", name_en:"French Fries", desc:"", price_lbp:null },
-      { category:"البرغر والسناك", name_ar:"سوبريم", name_en:"Supreme", desc:"", price_lbp:null },
-      { category:"سندويشات", name_ar:"فاهيتا", name_en:"Fajita", desc:"صوص أفوكادو، دجاج، فطر، فليفلة، ذرة، جبنة موزاريلا", price_lbp:500000 },
-      { category:"سندويشات", name_ar:"فيلادلفيا", name_en:"Philadelphia", desc:"صوص أفوكادو، لحم، فطر، فليفلة، ذرة، موزاريلا، صويا صوص", price_lbp:550000 },
-      { category:"سندويشات", name_ar:"كرسبي", name_en:"Crispy", desc:"صدر دجاج، مايونيز، صوص خاص، خس، ذرة، شيدر", price_lbp:500000 },
-      { category:"سندويشات", name_ar:"زنجر", name_en:"Zinger", desc:"", price_lbp:500000 },
-      { category:"سندويشات", name_ar:"تشكن ساب", name_en:"Chicken Sub", desc:"مايونيز، ذرة، خس، دجاج، صويا صوص", price_lbp:500000 },
-      { category:"سندويشات", name_ar:"طاووق", name_en:"Taouk", desc:"خبز عربي، ثوم، سلطة ملفوف، دجاج، كبيس", price_lbp:500000 },
-      { category:"الفروج والمشروبات", name_ar:"فروج غاز (كامل)", name_en:"Gas Chicken (Whole)", desc:"بطاطا، ثوم حار، ثوم عادي، كبيس", price_lbp:900000 },
-      { category:"الفروج والمشروبات", name_ar:"مشروبات غازية (330 مل)", name_en:"Soft Drinks", desc:"", price_lbp:100000 },
-      { category:"الفروج والمشروبات", name_ar:"ماء", name_en:"Water", desc:"", price_lbp:50000 },
-      { category:"الفروج والمشروبات", name_ar:"بيبسي (1.25 لتر)", name_en:"Pepsi 1.25L", desc:"", price_lbp:150000 }
-    ];
-    const STORAGE_KEY = "shawarma_station_menu_v1";
-    let data = [...ITEMS];
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (Array.isArray(saved) && saved.length) {
-        data = saved.filter(x => x.active !== false);
-      }
-    } catch (e) {}
-    const fmt = it => {
-      if (it.price_lbp == null && it.price_usd == null) return "راجع السعر";
-      if (showUSD) return `$${it.price_usd ?? (it.price_lbp / USD_RATE).toFixed(2)}`;
-      return it.price_lbp ? `${Number(it.price_lbp).toLocaleString()} LBP` : `$${it.price_usd}`;
-    };
-    const renderChips = () => {
-      const cats = ["all", ...new Set(data.map(d => d.category))];
-      const el = document.getElementById("chips");
-      el.innerHTML = cats.map(c => `<button class="chip ${activeCat===c?"active":""}" data-cat="${c}">${c==="all"?"الكل":c}</button>`).join("");
-      el.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCat=b.dataset.cat; renderChips(); renderMenu(); });
-    };
-    const renderMenu = () => {
-      const q = document.getElementById("q").value.trim().toLowerCase();
-      const filtered = data.filter(it => (activeCat==="all"||it.category===activeCat) && (!q||`${it.name_ar} ${it.name_en} ${it.desc}`.toLowerCase().includes(q)));
-      const groups = {};
-      for (const it of filtered) (groups[it.category] ||= []).push(it);
-      document.getElementById("sections").innerHTML = Object.entries(groups).map(([cat, list]) => `
-        <section class="section"><h2 class="sec-title"><span>${cat}</span></h2>${list.map(it => `
-          <div class="row"><div><div class="name">${it.name_ar} <small>${it.name_en}</small></div>${it.desc?`<div class="desc">${it.desc}</div>`:""}</div><div class="price">${fmt(it)}</div></div>
-        `).join("")}</section>
-      `).join("") || `<div class="section">ما في نتائج مطابقة.</div>`;
-    };
-    async function loadSheet() {
-      if (!SHEET_CSV_URL) return;
-      const txt = await (await fetch(SHEET_CSV_URL)).text();
-      const rows = txt.trim().split("\n").slice(1).map(r => r.split(",").map(c => c.replace(/^"|"$/g,"").trim()));
-      const parsed = rows.filter(r => r[1]).map(r => ({ category:r[0]||"عام", name_ar:r[1], name_en:r[2]||"", desc:r[3]||"", price_lbp:r[4]?Number(r[4]):null, price_usd:r[5]?Number(r[5]):null }));
-      if (parsed.length) { data=parsed; renderChips(); renderMenu(); }
-    }
-    document.getElementById("q").oninput = renderMenu;
-    document.getElementById("curBtn").onclick = () => { showUSD=!showUSD; renderMenu(); };
-
-    // كبسة مخفية على اللوغو: 5 كبسات سريعة لفتح صفحة الإدارة
-    (function () {
-      const logo = document.getElementById("secretLogo");
-      if (!logo) return;
-      const ADMIN_PASS = "1234"; // نفس كلمة السر بـ admin.html
-      let taps = 0, timer = null;
-      logo.addEventListener("click", () => {
-        taps++;
-        clearTimeout(timer);
-        timer = setTimeout(() => { taps = 0; }, 1600);
-        if (taps >= 5) {
-          taps = 0;
-          const pass = prompt("كلمة سر الإدارة:");
-          if (pass === null) return;
-          if (pass === ADMIN_PASS) {
-            sessionStorage.setItem("shawarma_admin_auth", "1");
-            location.href = "admin.html";
-          }
-        }
+    fetch("./menu.json?v=" + Date.now())
+      .then(r => r.json())
+      .then(items => {
+        const root = document.getElementById("menu");
+        const active = items.filter(i => i.active !== false);
+        const cats = [...new Set(active.map(i => i.category))];
+        cats.forEach(cat => {
+          const h2 = document.createElement("h2");
+          h2.textContent = cat;
+          root.appendChild(h2);
+          active.filter(i => i.category === cat).forEach(item => {
+            const price = item.price_usd != null ? "$" + item.price_usd
+              : item.price_lbp != null ? Number(item.price_lbp).toLocaleString("en-US") + " LBP"
+              : "—";
+            const div = document.createElement("div");
+            div.className = "card";
+            div.innerHTML = `
+              <div class="row">
+                <div><strong>${item.name_ar}</strong><div style="color:#999;font-size:.85rem">${item.name_en || ""}</div></div>
+                <div class="price">${price}</div>
+              </div>
+              ${item.desc ? `<div class="desc">${item.desc}</div>` : ""}
+            `;
+            root.appendChild(div);
+          });
+        });
+      })
+      .catch(() => {
+        document.getElementById("menu").innerHTML = "<p>تعذر تحميل menu.json</p>";
       });
-    })();
-    renderChips(); renderMenu(); loadSheet();
-
   </script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     "name_ar": "نص كيلو شاورما دجاج",
     "name_en": "Half Kilo Chicken",
     "desc": "",
-    "price_lbp": null,
+    "price_lbp": 1530000,
     "price_usd": 17,
     "active": true
   },
@@ -67,7 +67,7 @@
     "name_ar": "نص كيلو شاورما لحم",
     "name_en": "Half Kilo Beef",
     "desc": "",
-    "price_lbp": null,
+    "price_lbp": 1890000,
     "price_usd": 21,
     "active": true
   },
@@ -76,7 +76,7 @@
     "name_ar": "كيلو شاورما دجاج",
     "name_en": "1 Kilo Chicken",
     "desc": "",
-    "price_lbp": null,
+    "price_lbp": 2880000,
     "price_usd": 32,
     "active": true
   },
@@ -85,7 +85,7 @@
     "name_ar": "كيلو شاورما لحم",
     "name_en": "1 Kilo Beef",
     "desc": "",
-    "price_lbp": null,
+    "price_lbp": 3600000,
     "price_usd": 40,
     "active": true
   },
@@ -94,7 +94,7 @@
     "name_ar": "برغر كلاسيك",
     "name_en": "Classic Burger",
     "desc": "بصل، بندورة، لحمة، خس، كبيس، شيدر",
-    "price_lbp": null,
+    "price_lbp": 540000,
     "price_usd": null,
     "active": true
   },
@@ -103,7 +103,7 @@
     "name_ar": "برغر تشكن",
     "name_en": "Chicken Burger",
     "desc": "خس، مايونيز، صوص خاص، صدر دجاج، بندورة",
-    "price_lbp": null,
+    "price_lbp": 450000,
     "price_usd": null,
     "active": true
   },
@@ -112,7 +112,7 @@
     "name_ar": "برغر استيشن",
     "name_en": "Station Burger",
     "desc": "صوص خاص، كبيس، لحم، موزاريلا باتي، بصل مكرمل",
-    "price_lbp": null,
+    "price_lbp": 600000,
     "price_usd": null,
     "active": true
   },
@@ -121,7 +121,7 @@
     "name_ar": "سودة",
     "name_en": "Liver Sandwich",
     "desc": "",
-    "price_lbp": null,
+    "price_lbp": 400000,
     "price_usd": null,
     "active": true
   },
